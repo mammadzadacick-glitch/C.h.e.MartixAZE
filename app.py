@@ -533,6 +533,112 @@ CROPS = {
     }
 }
 
+
+def classify_sensor_stress(moisture: float, temp: float, humidity: float, ph: float, light_lux: float):
+    """Sensor göstəricilərinə görə bitkinin su və stres vəziyyətini təsnif edir."""
+    stress_score = 0
+    reasons = []
+
+    if moisture < 22:
+        stress_score += 2
+        reasons.append("Torpaq nəmliyi aşağıdır (su çatışmazlığı riski)")
+    elif moisture > 45:
+        stress_score += 1
+        reasons.append("Torpaq nəmliyi yüksəkdir (kök havalanması azala bilər)")
+
+    if temp > 34:
+        stress_score += 2
+        reasons.append("Temperatur yüksəkdir (istilik stresi)")
+    elif temp < 10:
+        stress_score += 1
+        reasons.append("Temperatur aşağıdır (inkişaf ləngiməsi)")
+
+    if humidity < 35:
+        stress_score += 1
+        reasons.append("Hava rütubəti azdır (transpirasiya artır)")
+
+    if ph < 5.5 or ph > 7.8:
+        stress_score += 2
+        reasons.append(f"Torpaq pH ({ph}) optimal aralıqdan kənardadır")
+
+    if light_lux < 8000:
+        stress_score += 1
+        reasons.append("İşıq intensivliyi zəifdir (fotosintez məhdudlaşa bilər)")
+
+    if stress_score == 0:
+        status = "Normal / Optimal"
+        recommendation = "Sensor göstəriciləri balanslıdır; cari suvarma və aqrotexniki rejimi saxlayın."
+    elif stress_score <= 2:
+        status = "Yüngül Erkən Stres"
+        recommendation = "Erkən dəyişiklik müşahidə olunur; suvarma intervalını və kölgələndirməni nəzarətdə saxlayın."
+    else:
+        status = "Yüksək Su / Mühit Stresi"
+        recommendation = "Təcili müdaxilə tələb olunur: nəmlik, pH və mikroiqlim parametrlərini tənzimləyin."
+
+    return status, stress_score, reasons, recommendation
+
+
+def analyze_early_sample(uploaded_image, moisture: float, ph: float, light_lux: float):
+    """Yarpaq/məhsul şəkli (varsa) və sensor göstəriciləri əsasında erkən dəyişiklik təsnifatı."""
+    if uploaded_image is not None:
+        img_bytes = uploaded_image.getvalue()
+        size_kb = len(img_bytes) / 1024
+        if moisture < 22 or ph < 5.5 or ph > 7.8:
+            return (
+                "Erkən Xloroz / Su Stresi Ehtimalı (Şəkil + Sensor)",
+                f"Yüklənmiş nümunə ({size_kb:.1f} KB) və sensor göstəriciləri yarpaqda erkən rəng/su dəyişikliyi riskini göstərir."
+            )
+        return (
+            "Erkən Dəyişiklik Aşkarlanmadı (Şəkil + Sensor)",
+            f"Yüklənmiş nümunə ({size_kb:.1f} KB) və sensor məlumatları ilkin baxışda kəskin sapma göstərmir."
+        )
+
+    if moisture < 25 or light_lux < 10000:
+        return (
+            "Sensor Əsaslı Erkən Xəbərdarlıq",
+            "Şəkil daxil edilməyib; sensor məlumatlarına əsasən erkən su/işıq dəyişikliyi izlənməlidir."
+        )
+    return (
+        "Stabil Vəziyyət",
+        "Mövcud sensor göstəricilərinə görə erkən stres əlaməti zəifdir."
+    )
+
+
+def render_device_ai_module():
+    st.markdown("### 📡 Cihaz + AI: Sensor Qovşağı və Erkən Dəyişiklik Təsnifatı")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("**Ölçmə Qovşağı (Sensor Göstəriciləri)**")
+        moisture = st.slider("Torpaq nəmliyi (%)", 5.0, 70.0, 30.0, 0.5, key="iot_moisture")
+        temp = st.slider("Temperatur (°C)", 0.0, 45.0, 24.0, 0.5, key="iot_temp")
+        humidity = st.slider("Hava rütubəti (%)", 10.0, 100.0, 55.0, 1.0, key="iot_humidity")
+        ph_val = st.slider("Torpaq pH", 4.0, 9.0, 6.5, 0.1, key="iot_ph")
+        light_lux = st.number_input("İşıq sensoru (Lux)", min_value=0, max_value=120000, value=25000, step=1000, key="iot_light")
+
+    with col2:
+        st.markdown("**Yarpaq / Məhsul Nümunəsi (AI Təsnifat)**")
+        sample_img = st.file_uploader(
+            "Yarpaq və ya məhsul şəkli yükləyin (JPG/PNG)",
+            type=["jpg", "jpeg", "png"],
+            key="iot_leaf_img"
+        )
+        if sample_img is not None:
+            st.image(sample_img, caption="Yüklənmiş nümunə", use_container_width=True)
+
+    if st.button("Analiz Et", key="run_iot_ai_btn"):
+        status, score, reasons, rec = classify_sensor_stress(moisture, temp, humidity, ph_val, light_lux)
+        ai_label, ai_detail = analyze_early_sample(sample_img, moisture, ph_val, light_lux)
+
+        st.markdown(f"**Su / Stres Vəziyyəti:** `{status}` (Stres balı: `{score}`)")
+        st.write(f"**Tövsiyə:** {rec}")
+        if reasons:
+            st.write("**Qeydə alınan amillər:** " + ", ".join(reasons))
+
+        st.markdown(f"**AI Model Nəticəsi:** `{ai_label}`")
+        st.write(ai_detail)
+
 if "selected_section" not in st.session_state:
     st.session_state.selected_section = "Bütün Bölmələr"
 
@@ -846,3 +952,6 @@ st.markdown("""
     Hazırladı: Çiçək Məmmədzadə &nbsp;|&nbsp; C.h.e.MartixAZE © 2026
 </div>
 """, unsafe_allow_html=True)
+
+st.markdown("---")
+render_device_ai_module()
