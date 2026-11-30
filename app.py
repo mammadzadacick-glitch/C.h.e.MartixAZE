@@ -710,7 +710,6 @@ years_10 = [str(y) for y in range(2017, 2027)]
         </div>
         """, unsafe_allow_html=True)
 
-
 if all_mode or sec == "🧪 pH & Torpaq Qrafiki":
     st.markdown("---")
     st.subheader(f"🧪 {selected_region} — pH və Torpaq Kimyası Analizi")
