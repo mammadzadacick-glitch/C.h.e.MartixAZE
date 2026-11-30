@@ -699,18 +699,17 @@ sec = st.session_state.selected_section
 all_mode = (sec == "Bütün Bölmələr")
 years_10 = [str(y) for y in range(2017, 2027)]
 
-if all_mode or sec == "🎬 Bələdçi Bölməsi":
-    st.subheader("🎬 İstifadə Bələdçisi: Sayt Nə İşə Yarayır və Hara Nə Yazılır?")
-    if os.path.exists("chemartix_guide.mp4"):
-        st.video("chemartix_guide.mp4")
-    else:
+    if all_mode or sec == "🎬 Bələdçi Bölməsi":
+        st.subheader("🎬 İstifadə Bələdçisi: Sayt Nə İşə Yarayır və Hara Nə Yazılır?")
         st.markdown("""
         <div class="cyber-card">
-            <p style="margin:0 0 8px 0;"><b>1. Hara nə daxil edilir?</b> Sol paneldən rayonu seçin (və ya Manual rejimdə pH, Azot, Rütubət daxil edin), aşağıda əkmək istədiyiniz bitkini və hektar sayını seçin.</p>
-            <p style="margin:0 0 8px 0;"><b>2. Sayt nə işə yarayır?</b> Torpağın pH/Azot/NDVI göstəricilərini, 10 illik məhsuldarlıq dinamikasını, əkin tövsiyəsini, gəlir-xərc hesabını və keçən illə müqayisəni göstərir.</p>
-            <p style="margin:0; color:#00d4ff;"><i>Öz yığdığın <code>chemartix_guide.mp4</code> faylını reponun əsas qovluğuna yükləyəndə video pleyer avtomatik burada görünəcək.</i></p>
+            <p style="margin:0 0 8px 0;"><b>1. Hara nə daxil edilir?</b> Sol paneldən rayonu seçin (və ya <i>Manual Daxiletmə</i> rejimində pH, Azot, Rütubət göstəricilərini yazın), daha sonra əkmək istədiyiniz bitkini və hektar sayını qeyd edin.</p>
+            <p style="margin:0 0 8px 0;"><b>2. Peyk və Aqrokimya Analizi nə göstərir?</b> Seçilmiş ərazi üzrə torpağın pH, Azot (N) və NASA NDVI dinamikasını, 10 illik məhsuldarlıq proqnozunu, gəlir-xərc hesablamasını və keçən illə müqayisəni təqdim edir.</p>
+            <p style="margin:0 0 8px 0;"><b>3. Cihaz + AI (Sensor Qovşağı):</b> Sahə sensorlarından gələn göstəriciləri (torpaq nəmliyi, temperatur, hava rütubəti, pH, işıq) və yarpaq/məhsul şəklini yükləyərək erkən stres və dəyişiklikləri təhlil edir.</p>
+            <p style="margin:0;"><b>4. Nino AI Köməkçi:</b> Tətbiqdəki bütün göstəricilər, torpaq balansı, gübrələmə və bitki seçimi ilə bağlı suallarınıza fərdi aqrokimyəvi tövsiyələr verir.</p>
         </div>
         """, unsafe_allow_html=True)
+
 
 if all_mode or sec == "🧪 pH & Torpaq Qrafiki":
     st.markdown("---")
