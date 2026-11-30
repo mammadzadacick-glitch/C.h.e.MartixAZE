@@ -605,9 +605,11 @@ def analyze_early_sample(uploaded_image, moisture: float, ph: float, light_lux: 
 
 
 def render_device_ai_module():
+    st.markdown('<div id="cihaz-ai-modulu"></div>', unsafe_allow_html=True)
     st.markdown("### 📡 Cihaz + AI: Sensor Qovşağı və Erkən Dəyişiklik Təsnifatı")
 
-    col1, col2 = st.columns(2)
+
+  col1, col2 = st.columns(2)
 
     with col1:
         st.markdown("**Ölçmə Qovşağı (Sensor Göstəriciləri)**")
@@ -663,7 +665,8 @@ with st.sidebar:
         "🌾 Bitki Seçimi & 10 İl",
         "💰 Gəlir, Xərc & Qazanc",
         "⚖️ Keçən İllə Müqayisə",
-        "🤖 Nino AI Köməkçi"
+        "🤖 Nino AI Köməkçi",
+        "📡 Cihaz + AI"
     ]
 
     for box_name in blue_boxes:
