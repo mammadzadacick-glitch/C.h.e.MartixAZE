@@ -519,7 +519,6 @@ with st.sidebar:
 
     st.markdown("### Bölmələr")
     bolmeler = [
-        bolmeler = [
         "Bütün Bölmələr",
         "Bələdçi Bölməsi",
         "pH & NDVI Geniş Analiz",
