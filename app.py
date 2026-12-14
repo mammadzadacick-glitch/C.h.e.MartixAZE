@@ -879,7 +879,8 @@ if hamisi or bolme == "Nino Köməkçi":
     st.markdown(f'<div class="nino-chat">{mesaj_html}</div>', unsafe_allow_html=True)
 
 st.markdown("---")
-cihaz_paneli()def proqnoz_14_gun_bloku(rayon_adi, r_melumat, ndvi_cari, nemlik_cari):
+cihaz_paneli()
+def proqnoz_14_gun_bloku(rayon_adi, r_melumat, ndvi_cari, nemlik_cari):
     st.markdown("---")
     st.markdown(f"## {rayon_adi} — 14 Günlük Proqnozlaşdırma və Müqayisəli Təhlil")
 
