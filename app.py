@@ -6,31 +6,65 @@ import folium
 from streamlit_folium import st_folium
 
 st.set_page_config(
-    page_title="C.h.e.MartixAZE | Aqro-Analitika",
-    page_icon="🌱",
+    page_title="C.h.e.MartixAZE | Torpaq və Ekosistem Analitikası",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 st.markdown("""
 <style>
-@import url('https://googleapis.com');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
 
 .stApp, [data-testid="stAppViewContainer"], .main {
-    background-color: #050806;
-    color: #f2fbf4;
+    background-color: #060b08;
+    color: #eef8f1;
     font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
 }
 
 p, span, label, div, li, caption {
-    color: #f2fbf4;
+    color: #eef8f1;
 }
 
-h1, h2, h3, h4 {
-    font-family: 'Rajdhani', sans-serif !important;
-    color: #39ff14 !important;
+h1 {
+    font-family: 'Syne', sans-serif !important;
+    color: #4cff4c !important;
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.4px;
+    line-height: 1.2 !important;
+}
+
+h2 {
+    font-family: 'Syne', sans-serif !important;
+    color: #4cff4c !important;
+    font-size: 24px !important;
     font-weight: 700 !important;
-    line-height: 1.25 !important;
+    border-bottom: 1px solid rgba(76, 255, 76, 0.28);
+    padding-bottom: 6px;
+    margin-top: 12px !important;
+    margin-bottom: 14px !important;
+}
+
+h3 {
+    font-family: 'Syne', sans-serif !important;
+    color: #67e8f9 !important;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    border-left: 3px solid #67e8f9;
+    padding-left: 10px;
+    margin-top: 10px !important;
+    margin-bottom: 10px !important;
+}
+
+h4 {
+    font-family: 'Space Grotesk', sans-serif !important;
+    color: #a7f3d0 !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .basliq-xett {
@@ -39,45 +73,56 @@ h1, h2, h3, h4 {
 }
 
 [data-testid="stSidebar"], [data-testid="stSidebar"] > div {
-    background: #070f0a;
-    border-right: 1px solid rgba(57, 255, 20, 0.35);
+    background: #08120c;
+    border-right: 1px solid rgba(76, 255, 76, 0.3);
 }
 
 .kart-qutu {
-    background: #0c1610;
-    border: 1px solid rgba(57, 255, 20, 0.4);
-    border-left: 4px solid #39ff14;
+    background: #0d1912;
+    border: 1px solid rgba(76, 255, 76, 0.35);
+    border-left: 4px solid #4cff4c;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+}
+
+.izah-kart {
+    background: #0b1610;
+    border: 1px solid rgba(103, 232, 249, 0.3);
+    border-top: 3px solid #67e8f9;
     border-radius: 10px;
     padding: 15px 18px;
-    margin-bottom: 15px;
+    margin-bottom: 14px;
+    height: 100%;
 }
 
 .etiket-yasil {
     display: inline-block;
-    background: rgba(57, 255, 20, 0.14);
-    color: #39ff14 !important;
-    border: 1px solid #39ff14;
-    padding: 2px 9px;
-    border-radius: 16px;
-    font-size: 12px;
+    background: rgba(76, 255, 76, 0.12);
+    color: #4cff4c !important;
+    border: 1px solid rgba(76, 255, 76, 0.65);
+    padding: 3px 10px;
+    border-radius: 14px;
+    font-size: 11px;
     font-weight: 700;
+    letter-spacing: 0.6px;
 }
 
 [data-testid="stMetricValue"] {
-    color: #39ff14 !important;
-    font-family: 'Rajdhani', sans-serif !important;
+    color: #4cff4c !important;
+    font-family: 'Syne', sans-serif !important;
     font-size: 26px !important;
     font-weight: 700 !important;
 }
 
 [data-testid="stMetricLabel"] {
-    color: #b7d1bd !important;
+    color: #b7d6c2 !important;
 }
 
 .stButton > button {
-    background: linear-gradient(90deg, #003b73, #0077b6) !important;
+    background: linear-gradient(90deg, #0b3b5c, #0f5c7a) !important;
     color: #ffffff !important;
-    border: 1px solid #00d4ff !important;
+    border: 1px solid #38bdf8 !important;
     border-radius: 8px !important;
     font-weight: 600 !important;
     white-space: normal !important;
@@ -88,40 +133,53 @@ h1, h2, h3, h4 {
 }
 
 .stButton > button:hover {
-    background: #0e2a1a !important;
-    color: #39ff14 !important;
-    border-color: #39ff14 !important;
+    background: #102b1c !important;
+    color: #4cff4c !important;
+    border-color: #4cff4c !important;
 }
 
 .stTextInput input, .stNumberInput input, div[data-baseweb="select"] > div {
-    background-color: #0e1d14 !important;
+    background-color: #0f2016 !important;
     color: #ffffff !important;
-    border: 1px solid #39ff14 !important;
+    border: 1px solid rgba(76, 255, 76, 0.6) !important;
     border-radius: 8px !important;
 }
 
 .nino-chat {
-    background: #08160e;
-    border: 1px solid #39ff14;
+    background: #09170f;
+    border: 1px solid rgba(76, 255, 76, 0.45);
     border-radius: 10px;
-    padding: 14px;
+    padding: 14px 16px;
     margin-top: 10px;
 }
 
 .alt-panel {
-    background: #0a140e;
-    border-top: 1px solid rgba(57, 255, 20, 0.4);
+    background: #0b1610;
+    border-top: 1px solid rgba(76, 255, 76, 0.35);
     border-radius: 8px;
     padding: 12px;
     margin-top: 24px;
     text-align: center;
-    color: #39ff14 !important;
+    color: #b7d6c2 !important;
     font-weight: 600;
+}
+
+@media (orientation: landscape) and (min-width: 768px) {
+    [data-testid="stHorizontalBlock"] {
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        gap: 14px !important;
+    }
+    [data-testid="stHorizontalBlock"] > [data-testid="column"] {
+        min-width: 0 !important;
+        flex: 1 1 0% !important;
+    }
 }
 </style>
 """, unsafe_allow_html=True)
 
 RAYONLAR = {
+    "Oğuz": {"lat": 41.0714, "lon": 47.4653, "zone": "Şimal-Qərb dağətəyi fındıq və bağçılıq monitorinq zonası (Oğuz sahə nümunəsi)", "ph": 6.4, "n": 48, "ndvi": 0.74, "moisture": 35, "prev_ph": 6.2, "prev_yield": 2.0, "curr_yield": 2.3},
     "Bakı": {"lat": 40.4093, "lon": 49.8671, "zone": "Abşeron-Bakı aqro-ekoloji və şəhərətrafı təsərrüfat zonası", "ph": 7.6, "n": 34, "ndvi": 0.50, "moisture": 20, "prev_ph": 7.7, "prev_yield": 2.7, "curr_yield": 3.0},
     "Abşeron": {"lat": 40.4614, "lon": 49.7364, "zone": "Abşeron yarımadası və zeytun/badam-tərəvəz monitorinq zonası", "ph": 7.7, "n": 32, "ndvi": 0.48, "moisture": 19, "prev_ph": 7.8, "prev_yield": 2.6, "curr_yield": 2.9},
     "Ağcabədi": {"lat": 40.0500, "lon": 47.4500, "zone": "Mil düzü pambıq, taxıl və yem bitkiləri zonası", "ph": 7.5, "n": 38, "ndvi": 0.61, "moisture": 24, "prev_ph": 7.6, "prev_yield": 3.4, "curr_yield": 3.7},
@@ -159,7 +217,6 @@ RAYONLAR = {
     "Lənkəran": {"lat": 38.7543, "lon": 48.8506, "zone": "Lənkəran subtropik və tərəvəzçilik zonası", "ph": 5.8, "n": 60, "ndvi": 0.81, "moisture": 44, "prev_ph": 5.7, "prev_yield": 4.9, "curr_yield": 5.4},
     "Masallı": {"lat": 39.0342, "lon": 48.6656, "zone": "Cənub düzənliyi və dağətəyi tərəvəz-çəltik zonası", "ph": 6.1, "n": 56, "ndvi": 0.78, "moisture": 40, "prev_ph": 6.0, "prev_yield": 4.6, "curr_yield": 5.1},
     "Neftçala": {"lat": 39.3589, "lon": 49.2469, "zone": "Kür-Araz mənsəbi və Xəzərsahili əkinçilik zonası", "ph": 7.8, "n": 33, "ndvi": 0.51, "moisture": 21, "prev_ph": 7.9, "prev_yield": 2.8, "curr_yield": 3.1},
-    "Oğuz": {"lat": 41.0714, "lon": 47.4653, "zone": "Şimal-Qərb dağətəyi zona (Xalxal / Baş Daşağıl istiqaməti)", "ph": 6.2, "n": 48, "ndvi": 0.74, "moisture": 35, "prev_ph": 6.0, "prev_yield": 4.2, "curr_yield": 4.8},
     "Ordubad": {"lat": 38.9036, "lon": 46.0231, "zone": "Naxçıvanın cənub-şərq bağçılıq və subtropik zonası", "ph": 7.2, "n": 44, "ndvi": 0.64, "moisture": 27, "prev_ph": 7.2, "prev_yield": 3.7, "curr_yield": 4.0},
     "Qax": {"lat": 41.4183, "lon": 46.9206, "zone": "Şimal-Qərb fındıq, tütün və tərəvəz monitorinq zonası", "ph": 6.3, "n": 52, "ndvi": 0.76, "moisture": 36, "prev_ph": 6.2, "prev_yield": 4.3, "curr_yield": 4.8},
     "Qazax": {"lat": 41.0925, "lon": 45.3656, "zone": "Qazax-Tovuz düzənliyi və dağətəyi əkinçilik zonası", "ph": 7.1, "n": 45, "ndvi": 0.67, "moisture": 28, "prev_ph": 7.1, "prev_yield": 3.8, "curr_yield": 4.1},
@@ -190,121 +247,159 @@ RAYONLAR = {
 }
 
 BITKILER = {
-        "Fındıq": {
-        "opt_ph": (6.2, 7.2),
-        "cost_ha": 1800,
-        "rev_ha": 4300,
-        "conf": 89.5,
+    "Fındıq": {
+        "opt_ph": (6.2, 7.2), "cost_ha": 1850, "rev_ha": 4300, "conf": 90.2,
         "history": [1.8, 1.9, 2.0, 1.9, 2.1, 2.2, 2.0, 2.3, 2.4, 2.5],
-
-        "advice": "Oğuz rayonu nümunəsində Fındıq bağları üçün torpaq pH və yay nəmlik balansı əlverişlidir.",
+        "advice": "Oğuz rayonu nümunəsində seçilmiş fındıq sahələri üçün zəif turşulu-neytral pH və yay nəmlik balansı əlverişli səviyyədə qiymətləndirildi.",
         "steps": [
-            "1. İyun–Avqust aylarında damcı suvarma ilə torpaq nəmliyini 24–30% aralığında saxlayın.",
-            "2. Erkən yaz vegetasiyası dövründə balanslı karbamid (azot) gübrələməsi tətbiq edin.",
-            "3. Sentinel-2 NDVI xəritəsində zəifləmə görünən zonalarda yerüstü nəmlik və pH yoxlaması aparın."
+            "1. İyun-avqust aylarında damcı suvarma ilə kök zonasında rütubəti 26-34% aralığında saxladıqca məhsul itkisi azalır.",
+            "2. Erkən yaz vegetasiyasında torpağın azot ehtiyacına görə bölünmüş gübrələmə tətbiq edilir.",
+            "3. Peyk NDVI xəritəsində zəifləmə görünən sahələrdə yerüstü nəmlik və pH yoxlaması aparılır."
         ]
     },
-"Pomidor": {
+    "Pomidor": {
         "opt_ph": (6.0, 6.8), "cost_ha": 2400, "rev_ha": 5200, "conf": 91.4,
-    "history": [28, 30, 29, 32, 34, 33, 36, 38, 37, 41],
-
-        "advice": "Bu il Pomidor əkini məsləhətdir — torpaq pH və rütubət balansı əlverişlidir.",
+        "history": [28, 30, 29, 32, 34, 33, 36, 38, 37, 41],
+        "advice": "Torpaq pH və rütubət tarazlığı qorunduqda Pomidor sahələrində sabit məhsuldarlıq alındı.",
         "steps": [
-            "1. Damcı suvarma ilə rütubəti 35–40% aralığında saxlayın (+14% məhsul).",
-            "2. Çiçəkləmə dövründə Kalium-fosfat gübrəsi tətbiq edin (+9% məhsul).",
-            "3. Peyk xəritəsində zəif görünən zonalara lokal azot verin (+6% qənaət)."
+            "1. Damcı suvarma ilə rütubəti 35-40% aralığında saxlamaq məhsuldarlığı artırır.",
+            "2. Çiçəkləmə dövründə fosfor-kalium balansını izləmək meyvə tutumunu dəstəkləyir.",
+            "3. Peyk xəritəsində zəif görünən zonalara ehtiyaca uyğun lokal azot verilir."
         ]
     },
     "Pambıq": {
         "opt_ph": (6.5, 7.8), "cost_ha": 1650, "rev_ha": 3450, "conf": 87.8,
         "history": [2.4, 2.5, 2.7, 2.6, 2.9, 3.1, 3.0, 3.3, 3.4, 3.6],
-        "advice": "İsti və balanslı sahələrdə bu il Pambıq əkini məsləhətdir.",
+        "advice": "İsti və balanslı sahələrdə Pambıq əkini üçün göstəricilər uyğun aralıqda müşahidə edildi.",
         "steps": [
-            "1. Səpinqabağı duzluluğu nəzarətdə saxlayın.",
-            "2. Qönçələmə fazasında azot gübrəsini iki hissəyə bölün (+12% məhsul).",
-            "3. Yığım zamanı məhsul itkisini minimuma endirin."
+            "1. Səpinqabağı duzluluq və rütubət səviyyəsi nəzarətdə saxlanılır.",
+            "2. Qönçələmə fazasında azot gübrəsi hissə-hissə verilir.",
+            "3. Yığım öncəsi suvarma rejimi məhsul keyfiyyətinə görə tənzimlənir."
         ]
     },
     "Turp": {
         "opt_ph": (5.8, 6.8), "cost_ha": 950, "rev_ha": 2350, "conf": 93.2,
         "history": [16, 17, 16.5, 18, 19, 18.5, 20, 21, 21.5, 23],
-        "advice": "Qısa müddətdə stabil dövriyyə üçün bu il Turp əkini məsləhətdir.",
+        "advice": "Qısa vegetasiya müddəti və yumşaq torpaq strukturu Turp üçün əlverişli nəticə verdi.",
         "steps": [
-            "1. Yumşaq və daşsız torpaq hazırlayın.",
-            "2. Həddindən artıq azotdan çəkinin.",
-            "3. Müntəzəm səhər suvarması ilə keyfiyyəti artırın (+15% gəlir)."
+            "1. Dərin işlənmiş və daşsız torpaq qatı hazırlanır.",
+            "2. Artıq azot dozasından yayınaraq kökün çatlamasının qarşısı alınır.",
+            "3. Müntəzəm səhər suvarması ilə kök forması qorunur."
         ]
     },
     "Buğda": {
         "opt_ph": (6.0, 7.5), "cost_ha": 780, "rev_ha": 1680, "conf": 89.5,
         "history": [3.1, 3.2, 3.0, 3.4, 3.5, 3.3, 3.7, 3.8, 3.9, 4.2],
-        "advice": "Geniş sahələrdə sabit və etibarlı nəticə üçün bu il Buğda əkini məsləhətdir.",
+        "advice": "Geniş sahələrdə sabit və proqnozlaşdırıla bilən nəticə üçün Buğda göstəriciləri əlverişli oldu.",
         "steps": [
-            "1. Kollanma dövründə rütubətə uyğun azot verin.",
-            "2. Alaq otlarına qarşı erkən mübarizə aparın (+11% məhsul).",
-            "3. Dən dolma fazasında mikroelement çiləməsi edin."
+            "1. Kollanma dövründə torpaq nəmliyinə uyğun azot tətbiq edilir.",
+            "2. Alaq otları ilə erkən mübarizə qida rəqabətini azaldır.",
+            "3. Dən dolma fazasında rütubət və istilik dəyişiklikləri izlənir."
         ]
     },
     "Kartof": {
         "opt_ph": (5.5, 6.5), "cost_ha": 2700, "rev_ha": 5800, "conf": 90.1,
         "history": [19, 20, 21, 20.5, 22, 23, 24, 23.5, 25, 27],
-        "advice": "Zəif turşulu və mülayim torpaqlarda bu il Kartof əkini məsləhətdir.",
+        "advice": "Zəif turşulu və hava keçiriciliyi yüksək torpaqlarda Kartof inkişafı sabit qaldı.",
         "steps": [
-            "1. Keyfiyyətli toxumluq yumrulardan istifadə edin.",
-            "2. Dibdoldurma işini vaxtında görün (+13% məhsul).",
-            "3. Kalium gübrəsi ilə saxlanma müddətini artırın."
+            "1. Sağlam toxumluq material seçilir və torpaq rütubəti balanslaşdırılır.",
+            "2. Dibdoldurma işləri vaxtında aparılır.",
+            "3. Kalium təminatı yumruların saxlanma keyfiyyətini dəstəkləyir."
         ]
     },
     "Qarğıdalı": {
         "opt_ph": (5.8, 7.0), "cost_ha": 1350, "rev_ha": 3100, "conf": 88.6,
         "history": [5.8, 6.0, 6.2, 6.1, 6.5, 6.8, 6.7, 7.1, 7.3, 7.6],
-        "advice": "Suvarma imkanı olan sahələrdə bu il Qarğıdalı əkini məsləhətdir.",
+        "advice": "Suvarma imkanı olan sahələrdə Qarğıdalı üçün torpaq və istilik balansı uyğun qiymətləndirildi.",
         "steps": [
-            "1. 6–8 yarpaq mərhələsində cərgəarası becərmə edin.",
-            "2. Saçaqlama dövründə su stresinə yol verməyin.",
-            "3. Bitki sıxlığını optimal saxlayın."
+            "1. Erkən mərhələdə cərgəarası becərmə ilə torpaq havalanması saxlanılır.",
+            "2. Saçaqlama dövründə su çatışmazlığına yol verilmir.",
+            "3. Bitki sıxlığı sahənin rütubət və qida tutumuna uyğun seçilir."
         ]
     }
 }
+
+def ph_genis_izah(ph_deyer):
+    if ph_deyer < 6.0:
+        status = "Turşuluq üstünlük təşkil edir"
+        detal = (
+            "Torpaq məhlulunda hidrogen ionlarının aktivliyi yüksəkdir. Bu şəraitdə bəzi mikroelementlər daha həllolan olur, "
+            "lakin fosforun mənimsənilməsi çətinləşə və alüminium/manqan hərəkətliliyi artaraq kök inkişafını ləngidə bilər."
+        )
+    elif ph_deyer <= 7.3:
+        status = "Əlverişli (zəif turşudan neytrala yaxın)"
+        detal = (
+            "Əksər kənd təsərrüfatı bitkiləri və fındıq bağları üçün makro və mikro qida elementlərinin (azot, fosfor, kalium, kalsium, maqnezium) "
+            "kök sistemi tərəfindən balanslı qəbuluna ən uyğun aralıqdır."
+        )
+    else:
+        status = "Qələvi / yüksək pH meylli"
+        detal = (
+            "Yüksək pH dəyərlərində dəmir, sink, manqan və bor kimi elementlərin bitki tərəfindən mənimsənilməsi zəifləyə bilər; "
+            "bu da yarpaqlarda xloroz və qida çatışmazlığı əlamətləri ilə özünü göstərə bilir."
+        )
+    return status, detal
+
+def ndvi_genis_izah(ndvi_deyer):
+    if ndvi_deyer < 0.35:
+        status = "SeYrək və ya zəif bitki örtüyü"
+        detal = (
+            "Qırmızı və yaxın infraqırmızı (NIR) spektral kanalların fərqi aşağıdır. Sahədə açıq torpaq payı çox ola bilər, "
+            "vegetasiya hələ yeni başlayıb və ya bitkilərdə nəzərəçarpan stres və seyrəklik mövcuddur."
+        )
+    elif ndvi_deyer < 0.65:
+        status = "Orta sıxlıqlı və inkişaf edən örtük"
+        detal = (
+            "Bitki örtüyü sahənin əhəmiyyətli hissəsini tutur, fotosintetik aktivlik mövcuddur, lakin bəzi zonalarda su, "
+            "azot və ya torpaq qatının heterojenliyindən qaynaqlanan fərqlər peyk görüntüsündə seçilə bilər."
+        )
+    else:
+        status = "Sıx və yüksək fotosintetik aktivlik"
+        detal = (
+            "Yaxın infraqırmızı əks olunma yüksəkdir, yarpaq kütləsi və xlorofil səviyyəsi güclüdür. Bu göstərici sahənin "
+            "ümumi yaşıl biokütləsinin sağlam olduğunu göstərir, lakin yerüstü nəmlik və pH ilə birlikdə qiymətləndirilməlidir."
+        )
+    return status, detal
+
 def sensor_analiz_et(nemlik, istilik, hava_rutubeti, ph, isiq):
     bal = 0
     sebebler = []
 
     if nemlik < 22:
         bal += 2
-        sebebler.append("Torpaq nəmliyi aşağıdır (su çatışmazlığı riski)")
+        sebebler.append("Torpaq nəmliyi aşağı səviyyədədir (su çatışmazlığı riski)")
     elif nemlik > 45:
         bal += 1
-        sebebler.append("Torpaq nəmliyi yüksəkdir (kök havalanması azala bilər)")
+        sebebler.append("Torpaq nəmliyi yüksəkdir (kök zonasında hava çatışmazlığı ehtimalı)")
 
     if istilik > 34:
         bal += 2
         sebebler.append("Temperatur yüksəkdir (istilik stresi)")
     elif istilik < 10:
         bal += 1
-        sebebler.append("Temperatur aşağıdır (inkişaf ləngiməsi)")
+        sebebler.append("Temperatur aşağıdır (metabolik proseslər ləngiyə bilər)")
 
     if hava_rutubeti < 35:
         bal += 1
-        sebebler.append("Hava rütubəti azdır (transpirasiya artır)")
+        sebebler.append("Hava rütubəti azdır (buxarlanma və transpirasiya artır)")
 
     if ph < 5.5 or ph > 7.8:
         bal += 2
-        sebebler.append(f"Torpaq pH ({ph}) optimal aralıqdan kənardadır")
+        sebebler.append(f"Torpaq pH ({ph}) standart aralıqdan kənardadır")
 
     if isiq < 8000:
         bal += 1
-        sebebler.append("İşıq intensivliyi zəifdir (fotosintez məhdudlaşa bilər)")
+        sebebler.append("İşıq intensivliyi zəifdir (fotosintez tempi məhdudlaşa bilər)")
 
     if bal == 0:
-        veziyyet = "Normal / Optimal"
-        tovsiye = "Sensor göstəriciləri balanslıdır; cari suvarma və aqrotexniki rejimi saxlayın."
+        veziyyet = "Normal / Balanslı"
+        tovsiye = "Sensor göstəriciləri uyğun hədlərdədir; mövcud suvarma və aqrotexniki rejimi qorumaq kifayətdir."
     elif bal <= 2:
-        veziyyet = "Yüngül Erkən Stres"
-        tovsiye = "Erkən dəyişiklik müşahidə olunur; suvarma intervalını və kölgələndirməni nəzarətdə saxlayın."
+        veziyyet = "Erkən Dəyişiklik / Yüngül Stres"
+        tovsiye = "Göstəricilərdə ilkin sapmalar qeydə alındı; suvarma tezliyi və yerüstü yoxlama ilə vəziyyəti izləmək lazımdır."
     else:
         veziyyet = "Yüksək Su / Mühit Stresi"
-        tovsiye = "Təcili müdaxilə tələb olunur: nəmlik, pH və mikroiqlim parametrlərini tənzimləyin."
+        tovsiye = "Bir neçə parametr üzrə risk səviyyəsi yüksəkdir; rütubət, pH və mikroiqlim şəraitinin vaxtında tənzimlənməsi tələb olunur."
 
     return veziyyet, bal, sebebler, tovsiye
 
@@ -313,31 +408,31 @@ def sekil_yoxla(sekil, nemlik, ph, isiq):
         olcu_kb = len(sekil.getvalue()) / 1024
         if nemlik < 22 or ph < 5.5 or ph > 7.8:
             return (
-                "Erkən Xloroz / Su Stresi Ehtimalı (Şəkil + Sensor)",
-                f"Yüklənmiş nümunə ({olcu_kb:.1f} KB) və sensor göstəriciləri yarpaqda erkən rəng/su dəyişikliyi riskini göstərir."
+                "Erkən Xloroz və ya Su Stresi Ehtimalı",
+                f"Yüklənmiş nümunə ({olcu_kb:.1f} KB) ilə yanaşı torpaq nəmliyi ({nemlik}%) və pH ({ph}) göstəriciləri yarpaq rəngi və su balansında erkən dəyişiklik ehtimalına işarə edir."
             )
         return (
-            "Erkən Dəyişiklik Aşkarlanmadı (Şəkil + Sensor)",
-            f"Yüklənmiş nümunə ({olcu_kb:.1f} KB) və sensor məlumatları ilkin baxışda kəskin sapma göstərmir."
+            "Kəskin Sapma Müşahidə Edilmədi",
+            f"Yüklənmiş nümunə ({olcu_kb:.1f} KB) və əsas sensor göstəriciləri ilkin təhlildə kəskin stres əlaməti göstərmir."
         )
 
     if nemlik < 25 or isiq < 10000:
         return (
             "Sensor Əsaslı Erkən Xəbərdarlıq",
-            "Şəkil daxil edilməyib; sensor məlumatlarına əsasən erkən su/işıq dəyişikliyi izlənməlidir."
+            "Şəkil əlavə edilməyib; nəmlik və işıq səviyyəsinə əsasən sahədə erkən su və ya enerji balansı dəyişikliyi nəzarətdə saxlanılmalıdır."
         )
     return (
-        "Stabil Vəziyyət",
-        "Mövcud sensor göstəricilərinə görə erkən stres əlaməti zəifdir."
+        "Stabil Sensor Vəziyyəti",
+        "Mövcud ölçmələrə əsasən erkən stres riski aşağı səviyyədədir."
     )
 
 def cihaz_paneli():
     st.markdown('<div id="cihaz-ai-modulu"></div>', unsafe_allow_html=True)
-    st.markdown("### Cihaz + AI: Sensor Qovşağı və Erkən Dəyişiklik Təsnifatı")
+    st.markdown("## Cihaz və Analitik Modul: Sensor Qovşağı və Erkən Təsnifat")
     sutun1, sutun2 = st.columns(2)
 
     with sutun1:
-        st.markdown("**Ölçmə Qovşağı (Sensor Göstəriciləri)**")
+        st.markdown("### Ölçmə Qovşağı (Sensor Göstəriciləri)")
         s_nemlik = st.slider("Torpaq nəmliyi (%)", 5.0, 70.0, 30.0, 0.5, key="iot_moisture")
         s_istilik = st.slider("Temperatur (°C)", 0.0, 45.0, 24.0, 0.5, key="iot_temp")
         s_rutubet = st.slider("Hava rütubəti (%)", 10.0, 100.0, 55.0, 1.0, key="iot_humidity")
@@ -345,7 +440,7 @@ def cihaz_paneli():
         s_isiq = st.number_input("İşıq sensoru (Lux)", min_value=0, max_value=120000, value=25000, step=1000, key="iot_light")
 
     with sutun2:
-        st.markdown("**Yarpaq / Məhsul Nümunəsi (AI Təsnifat)**")
+        st.markdown("### Yarpaq və ya Məhsul Nümunəsi")
         yuklenen_sekil = st.file_uploader(
             "Yarpaq və ya məhsul şəkli yükləyin (JPG/PNG)",
             type=["jpg", "jpeg", "png"],
@@ -354,44 +449,46 @@ def cihaz_paneli():
         if yuklenen_sekil is not None:
             st.image(yuklenen_sekil, caption="Yüklənmiş nümunə", use_container_width=True)
 
-    if st.button("Analiz Et", key="run_iot_ai_btn"):
+    if st.button("Analizi Çalışdır", key="run_iot_ai_btn"):
         vez, bal, sebebler, tovsiye = sensor_analiz_et(s_nemlik, s_istilik, s_rutubet, s_ph, s_isiq)
         ai_basliq, ai_izah = sekil_yoxla(yuklenen_sekil, s_nemlik, s_ph, s_isiq)
 
-        st.markdown(f"**Su / Stres Vəziyyəti:** `{vez}` (Stres balı: `{bal}`)")
-        st.write(f"**Tövsiyə:** {tovsiye}")
-        if sebebler:
-            st.write("**Qeydə alınan amillər:** " + ", ".join(sebebler))
-
-        st.markdown(f"**AI Model Nəticəsi:** `{ai_basliq}`")
-        st.write(ai_izah)
+        c_sol, c_sag = st.columns(2)
+        with c_sol:
+            st.markdown(f"**Stres Vəziyyəti:** `{vez}` (Bal: `{bal}`)")
+            st.write(f"**Tövsiyə:** {tovsiye}")
+            if sebebler:
+                st.write("**Qeydə alınan amillər:** " + "; ".join(sebebler))
+        with c_sag:
+            st.markdown(f"**Nümunə Qiymətləndirməsi:** `{ai_basliq}`")
+            st.write(ai_izah)
 
 if "aktiv_bolme" not in st.session_state:
     st.session_state.aktiv_bolme = "Bütün Bölmələr"
 
 if "nino_tarixce" not in st.session_state:
     st.session_state.nino_tarixce = [
-        ("Nino", "Salam! Mən Nino AI. Rayon, bitki və torpaq göstəricilərinə əsasən suallarını cavablandırıram. Hazır suallara basa və ya öz sualını aşağıda yaza bilərsən.")
+        ("Nino", "Salam. Seçilmiş rayon, bitki profili, pH, NDVI və nəmlik göstəricilərinə əsasən suallara cavab verirəm.")
     ]
 
 with st.sidebar:
     st.markdown("## <span class='basliq-xett'>C.h.e.MartixAZE</span>", unsafe_allow_html=True)
-    st.caption("NASA Peyk + Aqrokimya Sİ")
+    st.caption("Peyk + Aqrokimya Analitika Sistemi")
 
-    axtaris = st.text_input("Bölmə axtar:", placeholder="pH, xəritə, bitki, gəlir, nino...")
+    axtaris = st.text_input("Bölmə axtar:", placeholder="pH, NDVI, xəritə, fındıq, qazanc...")
 
-    st.markdown("### Sürətli Keçid")
+    st.markdown("### Bölmələr")
     bolmeler = [
         "Bütün Bölmələr",
         "Bələdçi Bölməsi",
-        "pH & Torpaq Qrafiki",
+        "pH & NDVI Geniş Analiz",
         "NASA Peyk Xəritəsi",
         "10 İllik Torpaq Məhsuldarlığı",
         "Bitki Seçimi & 10 İl",
         "Gəlir, Xərc & Qazanc",
         "Keçən İllə Müqayisə",
-        "Nino AI Köməkçi",
-        "Cihaz + AI"
+        "Nino Köməkçi",
+        "Cihaz + Analiz"
     ]
 
     for ad in bolmeler:
@@ -407,17 +504,19 @@ with st.sidebar:
     if rejim == "Manual Daxiletmə":
         ph_val = st.slider("Torpaq pH", 4.5, 9.0, float(r_data["ph"]), 0.1)
         n_val = st.slider("Azot (mq/kq)", 10, 100, int(r_data["n"]))
-        ndvi_val = st.slider("NASA NDVI", 0.10, 0.95, float(r_data["ndvi"]), 0.01)
+        ndvi_val = st.slider("NDVI İndeksi", 0.10, 0.95, float(r_data["ndvi"]), 0.01)
         moist_val = st.slider("Rütubət (%)", 5, 80, int(r_data["moisture"]))
     else:
         ph_val, n_val, ndvi_val, moist_val = r_data["ph"], r_data["n"], r_data["ndvi"], r_data["moisture"]
 
 st.markdown(f"""
 <div class="kart-qutu">
-    <span class="etiket-yasil">CYBER-AGRO AI PLATFORM</span>
-    <h1 style="margin:6px 0 4px 0;"><span class="basliq-xett">C.h.e.MartixAZE</span></h1>
-    <p style="color:#b7d1bd; margin:0; font-size:14px;">
-        Aktiv bölmə: <b style="color:#39ff14;">{st.session_state.aktiv_bolme}</b> | Rayon: <b style="color:#00d4ff;">{secilen_rayon}</b>
+    <span class="etiket-yasil">TORPAQ VƏ EKOSİSTEM PLATFORMASI</span>
+    <h1 style="margin:8px 0 6px 0;"><span class="basliq-xett">C.h.e.MartixAZE</span></h1>
+    <p style="color:#c8e2d1; margin:0; font-size:14px;">
+        Aktiv bölmə: <b style="color:#4cff4c;">{st.session_state.aktiv_bolme}</b> &nbsp;|&nbsp;
+        Rayon: <b style="color:#67e8f9;">{secilen_rayon}</b> &nbsp;|&nbsp;
+        pH: <b>{ph_val:.1f}</b> &nbsp;|&nbsp; NDVI: <b>{ndvi_val:.2f}</b>
     </p>
 </div>
 """, unsafe_allow_html=True)
@@ -427,74 +526,142 @@ hamisi = (bolme == "Bütün Bölmələr")
 iller = [str(il) for il in range(2017, 2027)]
 
 if hamisi or bolme == "Bələdçi Bölməsi":
-    st.subheader("İstifadə Bələdçisi: Sayt Nə İşə Yarayır və Hara Nə Yazılır?")
+    st.markdown("## İstifadə Bələdçisi")
     st.markdown("""
     <div class="kart-qutu">
-        <p style="margin:0 0 8px 0;"><b>1. Hara nə daxil edilir?</b> Sol paneldən rayonu seçin (və ya <i>Manual Daxiletmə</i> rejimində pH, Azot, Rütubət göstəricilərini yazın), daha sonra əkmək istədiyiniz bitkini və hektar sayını qeyd edin.</p>
-        <p style="margin:0 0 8px 0;"><b>2. Peyk və Aqrokimya Analizi nə göstərir?</b> Seçilmiş ərazi üzrə torpağın pH, Azot (N) və NASA NDVI dinamikasını, 10 illik məhsuldarlıq proqnozunu, gəlir-xərc hesablamasını və keçən illə müqayisəni təqdim edir.</p>
-        <p style="margin:0 0 8px 0;"><b>3. Cihaz + AI (Sensor Qovşağı):</b> Sahə sensorlarından gələn göstəriciləri (torpaq nəmliyi, temperatur, hava rütubəti, pH, işıq) və yarpaq/məhsul şəklini yükləyərək erkən stres və dəyişiklikləri təhlil edir.</p>
-        <p style="margin:0;"><b>4. Nino AI Köməkçi:</b> Tətbiqdəki bütün göstəricilər, torpaq balansı, gübrələmə və bitki seçimi ilə bağlı suallarınıza fərdi aqrokimyəvi tövsiyələr verir.</p>
+        <p style="margin:0 0 8px 0;"><b>1. Ərazi və göstəricilərin seçimi:</b> Sol paneldən rayonu seçin (Oğuz fındıq sahəsi nümunəsi də daxil olmaqla) və ya <i>Manual Daxiletmə</i> ilə pH, Azot, NDVI və Rütubət dəyərlərini özünüz təyin edin.</p>
+        <p style="margin:0 0 8px 0;"><b>2. Peyk və aqrokimyəvi təhlil:</b> Seçilmiş sahə üçün pH və NDVI dinamikası, 10 illik məhsuldarlıq tendensiyası, xəritə üzərində zona görünüşü və keçən illə müqayisə göstərilir.</p>
+        <p style="margin:0 0 8px 0;"><b>3. Bitki və iqtisadi hesablamalar:</b> Bitki profilinə uyğun optimal pH aralığı, hektar üzrə təxmini xərc, gəlir, xalis qazanc və praktiki becərmə addımları hesablanır.</p>
+        <p style="margin:0;"><b>4. Sensor ölçmələri və köməkçi modul:</b> Sahə sensor göstəriciləri, yarpaq nümunəsi və sual-cavab bölməsi ilə cari şəraitə uyğun izahlar əldə edilir.</p>
     </div>
     """, unsafe_allow_html=True)
 
-if hamisi or bolme == "pH & Torpaq Qrafiki":
+if hamisi or bolme == "pH & NDVI Geniş Analiz":
     st.markdown("---")
-    st.subheader(f"{secilen_rayon} — pH və Torpaq Kimyası Analizi")
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Torpaq pH", f"{ph_val:.1f}", f"{ph_val - r_data['prev_ph']:+.1f} keçən ilə görə")
-    m2.metric("Azot (N)", f"{n_val} mq/kq", "Optimal" if n_val >= 40 else "Aşağı")
-    m3.metric("NASA NDVI", f"{ndvi_val:.2f}", "Sağlam" if ndvi_val >= 0.65 else "Zəif")
-    m4.metric("Rütubət", f"{moist_val}%", "Normal" if moist_val >= 28 else "Quru")
+    st.markdown(f"## {secilen_rayon} — Torpaq pH, NDVI və Kimyəvi Göstəricilər")
 
-    ph_list = [round(ph_val - 0.3, 1), round(ph_val - 0.2, 1), round(ph_val - 0.1, 1), round(r_data["prev_ph"], 1), round(ph_val, 1)]
-    ph_iller = ["2022", "2023", "2024", "2025", "2026"]
-    qrafik_ph = go.Figure()
-    qrafik_ph.add_trace(go.Scatter(
-        x=ph_iller, y=ph_list, mode="lines+markers",
-        line=dict(color="#00d4ff", width=3),
-        marker=dict(size=9, color="#39ff14"),
-        name="Torpaq pH"
-    ))
-    qrafik_ph.update_layout(
-        paper_bgcolor="#0c1610", plot_bgcolor="#070f0a",
-        font=dict(color="#f2fbf4"), height=260, yaxis_title="pH səviyyəsi"
-    )
-    st.plotly_chart(qrafik_ph, use_container_width=True)
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Torpaq pH", f"{ph_val:.1f}", f"{ph_val - r_data['prev_ph']:+.1f} ötən ilə görə")
+    m2.metric("Azot (N)", f"{n_val} mq/kq", "Kifayət qədər" if n_val >= 40 else "Aşağı")
+    m3.metric("NDVI İndeksi", f"{ndvi_val:.2f}", "Yüksək örtük" if ndvi_val >= 0.65 else "Orta/Zəif örtük")
+    m4.metric("Torpaq Nəmliyi", f"{moist_val}%", "Normal" if moist_val >= 28 else "Aşağı")
+
+    ph_status, ph_detal = ph_genis_izah(ph_val)
+    ndvi_status, ndvi_detal = ndvi_genis_izah(ndvi_val)
+
+    izah_sol, izah_sag = st.columns(2)
+    with izah_sol:
+        st.markdown(f"""
+        <div class="izah-kart">
+            <h4>Torpaq pH Göstəricisi ({ph_val:.1f})</h4>
+            <p style="margin:6px 0;"><b style="color:#4cff4c;">Vəziyyət:</b> {ph_status}</p>
+            <p style="margin:0 0 8px 0;">{ph_detal}</p>
+            <p style="margin:0; font-size:13px; color:#c8e2d1;">
+                Praktiki təsiri: pH kəskin dəyişdikdə verilən gübrənin bir hissəsi torpaqda bağlı qala və bitkiyə tam çatmıya bilər. Buna görə suvarma və gübrələmə qərarı pH ilə birlikdə qiymətləndirilir.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with izah_sag:
+        st.markdown(f"""
+        <div class="izah-kart">
+            <h4>NDVI — Bitki Örtüyü İndeksi ({ndvi_val:.2f})</h4>
+            <p style="margin:6px 0;"><b style="color:#67e8f9;">Vəziyyət:</b> {ndvi_status}</p>
+            <p style="margin:0 0 8px 0;">{ndvi_detal}</p>
+            <p style="margin:0; font-size:13px; color:#c8e2d1;">
+                Praktiki təsiri: NDVI peyk vasitəsilə sahədəki yaşıl örtüyün vəziyyətini geniş əhatədə göstərir; lakin təkbaşına torpağın dərin nəmliyini və pH-ını əvəz etmir, yerüstü göstəricilərlə tamamlanmalıdır.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    q_sol, q_sag = st.columns(2)
+    with q_sol:
+        ph_list = [round(ph_val - 0.3, 1), round(ph_val - 0.2, 1), round(ph_val - 0.1, 1), round(r_data["prev_ph"], 1), round(ph_val, 1)]
+        ph_iller = ["2022", "2023", "2024", "2025", "2026"]
+        qrafik_ph = go.Figure()
+        qrafik_ph.add_trace(go.Scatter(
+            x=ph_iller, y=ph_list, mode="lines+markers",
+            line=dict(color="#38bdf8", width=3),
+            marker=dict(size=9, color="#4cff4c"),
+            name="Torpaq pH"
+        ))
+        qrafik_ph.update_layout(
+            title=dict(text="Torpaq pH Dinamikası (2022–2026)", font=dict(size=15, color="#eef8f1")),
+            paper_bgcolor="#0d1912", plot_bgcolor="#08120c",
+            font=dict(color="#eef8f1"), height=270, yaxis_title="pH"
+        )
+        st.plotly_chart(qrafik_ph, use_container_width=True)
+
+    with q_sag:
+        ndvi_seriya = [
+            round(max(0.15, ndvi_val - 0.08), 2),
+            round(max(0.15, ndvi_val - 0.05), 2),
+            round(max(0.15, ndvi_val - 0.03), 2),
+            round(max(0.15, ndvi_val - 0.02), 2),
+            round(ndvi_val, 2)
+        ]
+        qrafik_ndvi = go.Figure()
+        qrafik_ndvi.add_trace(go.Scatter(
+            x=["2022", "2023", "2024", "2025", "2026"],
+            y=ndvi_seriya, mode="lines+markers",
+            line=dict(color="#4cff4c", width=3),
+            marker=dict(size=9, color="#38bdf8"),
+            name="NDVI"
+        ))
+        qrafik_ndvi.update_layout(
+            title=dict(text="NDVI İndeksinin İllik Gedişatı (2022–2026)", font=dict(size=15, color="#eef8f1")),
+            paper_bgcolor="#0d1912", plot_bgcolor="#08120c",
+            font=dict(color="#eef8f1"), height=270, yaxis_title="NDVI", yaxis=dict(range=[0, 1.0])
+        )
+        st.plotly_chart(qrafik_ndvi, use_container_width=True)
 
 if hamisi or bolme == "NASA Peyk Xəritəsi":
     st.markdown("---")
-    st.subheader(f"{secilen_rayon} — NASA Peyk və Monitorinq Xəritəsi")
+    st.markdown(f"## {secilen_rayon} — Peyk və Monitorinq Xəritəsi")
     st.info(
-        f"**Dəqiq Koordinat və Zona Göstərişi:** {secilen_rayon} | "
-        f"Enlik (Lat): `{r_data['lat']}` | Uzunluq (Lon): `{r_data['lon']}` | "
-        f"Zona: {r_data['zone']} | NDVI: `{ndvi_val}` | pH: `{ph_val}`"
+        f"Koordinatlar: {r_data['lat']} N, {r_data['lon']} E | "
+        f"Zona: {r_data['zone']} | NDVI: {ndvi_val:.2f} | pH: {ph_val:.1f} | Rütubət: {moist_val}%"
     )
-    xerite = folium.Map(
-        location=[r_data["lat"], r_data["lon"]],
-        zoom_start=11,
-        tiles="https://arcgisonline.com{z}/{y}/{x}",
-        attr="Esri World Imagery"
-    )
-    folium.Circle(
-        location=[r_data["lat"], r_data["lon"]],
-        radius=3500,
-        color="#39ff14",
-        fill=True,
-        fill_color="#39ff14",
-        fill_opacity=0.22,
-        popup=f"{secilen_rayon} Monitorinq Zonası (3.5 km radius)"
-    ).add_to(xerite)
-    folium.Marker(
-        location=[r_data["lat"], r_data["lon"]],
-        popup=f"{secilen_rayon} | Lat: {r_data['lat']}, Lon: {r_data['lon']} | pH: {ph_val} | NDVI: {ndvi_val}",
-        tooltip=f"{secilen_rayon} — Dəqiq Mərkəz Nöqtəsi"
-    ).add_to(xerite)
-    st_folium(xerite, width=760, height=300)
+
+    x_sol, x_sag = st.columns([2, 1])
+    with x_sol:
+        xerite = folium.Map(
+            location=[r_data["lat"], r_data["lon"]],
+            zoom_start=11,
+            tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+            attr="Esri World Imagery"
+        )
+        folium.TileLayer("OpenStreetMap", name="Xəritə qatı").add_to(xerite)
+        folium.Circle(
+            location=[r_data["lat"], r_data["lon"]],
+            radius=3500,
+            color="#4cff4c",
+            fill=True,
+            fill_color="#4cff4c",
+            fill_opacity=0.2,
+            popup=f"{secilen_rayon} monitorinq zonası"
+        ).add_to(xerite)
+        folium.Marker(
+            location=[r_data["lat"], r_data["lon"]],
+            popup=f"{secilen_rayon} | pH: {ph_val:.1f} | NDVI: {ndvi_val:.2f}",
+            tooltip=secilen_rayon
+        ).add_to(xerite)
+        st_folium(xerite, use_container_width=True, height=310)
+
+    with x_sag:
+        st.markdown("""
+        <div class="izah-kart">
+            <h3>Xəritə və Peyk Qeydləri</h3>
+            <p style="margin:0 0 8px 0;">Seçilmiş nöqtə və 3.5 km radiuslu zona ərazinin ümumi landşaft və bitki örtüyü vəziyyətini göstərmək üçün istifadə olunur.</p>
+            <p style="margin:0 0 8px 0;">Peyk məlumatları (Sentinel-2 / NASA NDVI və torpaq nəmliyi müşahidələri) sahədəki dəyişiklikləri erkən tutmağa kömək edir.</p>
+            <p style="margin:0; font-size:13px; color:#c8e2d1;">Dəqiq sahə qərarı üçün peyk görünüşü torpaq pH-ı, azot göstəricisi və rütubət səviyyəsi ilə birlikdə dəyərləndirilir.</p>
+        </div>
+        """, unsafe_allow_html=True)
 
 if hamisi or bolme == "10 İllik Torpaq Məhsuldarlığı":
     st.markdown("---")
-    st.subheader("Ötən 10 İlin Torpaq Məhsuldarlığı (Artma-Azalma Aralığı)")
-    torpaq_idx = [72, 74, 71, 76, 79, 77, 82, 85, 84, round(ndvi_val * 115, 1)]
+    st.markdown("## Son 10 İlin Torpaq Məhsuldarlıq İndeksi (2017–2026)")
+    torpaq_idx = [72, 74, 71, 76, 79, 77, 82, 85, 84, round(min(98.0, ndvi_val * 115), 1)]
     ust_hedd = [round(x + 4.5, 1) for x in torpaq_idx]
     alt_hedd = [round(x - 4.5, 1) for x in torpaq_idx]
 
@@ -502,106 +669,116 @@ if hamisi or bolme == "10 İllik Torpaq Məhsuldarlığı":
     qrafik_10.add_trace(go.Scatter(
         x=iller + iller[::-1],
         y=ust_hedd + alt_hedd[::-1],
-        fill="toself", fillcolor="rgba(57, 255, 20, 0.16)",
-        line=dict(color="rgba(0,0,0,0)"), name="Artma-Azalma Aralığı"
+        fill="toself", fillcolor="rgba(76, 255, 76, 0.14)",
+        line=dict(color="rgba(0,0,0,0)"), name="Dəyişmə aralığı"
     ))
     qrafik_10.add_trace(go.Scatter(
         x=iller, y=torpaq_idx, mode="lines+markers",
-        line=dict(color="#39ff14", width=3), marker=dict(size=8, color="#00d4ff"),
-        name="Torpaq Məhsuldarlıq İndeksi"
+        line=dict(color="#4cff4c", width=3), marker=dict(size=8, color="#38bdf8"),
+        name="Torpaq məhsuldarlıq indeksi"
     ))
     qrafik_10.update_layout(
-        paper_bgcolor="#0c1610", plot_bgcolor="#070f0a",
-        font=dict(color="#f2fbf4"), height=290
+        paper_bgcolor="#0d1912", plot_bgcolor="#08120c",
+        font=dict(color="#eef8f1"), height=290, yaxis_title="İndeks"
     )
     st.plotly_chart(qrafik_10, use_container_width=True)
 
-secilen_bitki = st.selectbox("Yetişdirmək istədiyiniz bitkini seçin:", list(BITKILER.keys()))
+b_sec_col, s_sec_col = st.columns(2)
+with b_sec_col:
+    secilen_bitki = st.selectbox("Bitki profilini seçin:", list(BITKILER.keys()))
+with s_sec_col:
+    sahe_ha = st.number_input("Əkin sahəsi (hektar):", min_value=0.5, max_value=500.0, value=2.0, step=0.5)
+
 b_data = BITKILER[secilen_bitki]
 ph_min, ph_max = b_data["opt_ph"]
 uygundur = ph_min <= ph_val <= ph_max
-
-if hamisi or bolme == "Bitki Seçimi & 10 İl":
-    st.markdown("---")
-    st.subheader(f"{secilen_bitki} — Son 10 İlin Məhsuldarlıq Qrafiki")
-    qrafik_bitki = go.Figure()
-    qrafik_bitki.add_trace(go.Bar(
-        x=iller, y=b_data["history"],
-        marker_color="#39ff14", marker_line_color="#00d4ff", marker_line_width=1.5,
-        name=secilen_bitki
-    ))
-    qrafik_bitki.update_layout(
-        paper_bgcolor="#0c1610", plot_bgcolor="#070f0a",
-        font=dict(color="#f2fbf4"), height=280, yaxis_title="ton/ha"
-    )
-    st.plotly_chart(qrafik_bitki, use_container_width=True)
-
-    if uygundur:
-        st.success(f"**Əkin Tövsiyəsi:** {b_data['advice']} (pH {ph_val} bu bitki üçün [{ph_min}–{ph_max}] aralığına uyğundur.)")
-    else:
-        st.warning(f"**Əkin Tövsiyəsi:** {secilen_bitki} üçün ideal pH [{ph_min}–{ph_max}]-dir. Hazırkı pH ({ph_val}) ilə əkməzdən əvvəl torpağı tənzimləmək məsləhətdir.")
-
-sahe_ha = st.number_input("Əkin sahəsi (hektar):", min_value=0.5, max_value=500.0, value=2.0, step=0.5)
 umumi_xerc = round(b_data["cost_ha"] * sahe_ha)
 umumi_gelir = round(b_data["rev_ha"] * sahe_ha)
 xalis_qazanc = umumi_gelir - umumi_xerc
 
+if hamisi or bolme == "Bitki Seçimi & 10 İl":
+    st.markdown("---")
+    st.markdown(f"## {secilen_bitki} — 10 İllik Məhsuldarlıq və Uyğunluq")
+
+    qrafik_bitki = go.Figure()
+    qrafik_bitki.add_trace(go.Bar(
+        x=iller, y=b_data["history"],
+        marker_color="#4cff4c", marker_line_color="#38bdf8", marker_line_width=1.2,
+        name=secilen_bitki
+    ))
+    qrafik_bitki.update_layout(
+        paper_bgcolor="#0d1912", plot_bgcolor="#08120c",
+        font=dict(color="#eef8f1"), height=280, yaxis_title="ton/ha"
+    )
+    st.plotly_chart(qrafik_bitki, use_container_width=True)
+
+    if uygundur:
+        st.success(f"Uyğunluq: {b_data['advice']} Hazırkı pH ({ph_val:.1f}) bu bitki üçün [{ph_min}–{ph_max}] aralığına uyğundur.")
+    else:
+        st.warning(f"Uyğunluq qeydi: {secilen_bitki} üçün istinad pH aralığı [{ph_min}–{ph_max}]-dir. Hazırkı pH ({ph_val:.1f}) olduqda torpaq reaksiyasının tənzimlənməsi nəzərə alınmalıdır.")
+
 if hamisi or bolme == "Gəlir, Xərc & Qazanc":
     st.markdown("---")
-    st.subheader("Gəlir, Xərc və Qazanc Planı")
+    st.markdown("## Gəlir, Xərc və Qazanc Hesablaması")
     g1, g2, g3, g4 = st.columns(4)
     g1.metric("Təxmini Xərc", f"{umumi_xerc:,} AZN")
     g2.metric("Gözlənilən Gəlir", f"{umumi_gelir:,} AZN")
     g3.metric("Xalis Qazanc", f"{xalis_qazanc:,} AZN")
-    g4.metric("Sİ Etibarlılığı", f"{b_data['conf']}%")
+    g4.metric("Model Uyğunluğu", f"{b_data['conf']}%")
 
-    st.markdown("**Daha çox qazanc gətirəcək addımlar:**")
-    for addim in b_data["steps"]:
-        st.info(addim)
+    st.markdown("### Tətbiq Addımları")
+    s_cols = st.columns(len(b_data["steps"]))
+    for col, addim in zip(s_cols, b_data["steps"]):
+        with col:
+            st.info(addim)
+
 if hamisi or bolme == "Keçən İllə Müqayisə":
     st.markdown("---")
-    st.subheader("Bu İlki Torpaq Dəyərləri və Məhsuldarlığın Keçən İllə Müqayisəsi")
+    st.markdown("## Ötən İl ilə Müqayisə")
     muqayise_cedveli = pd.DataFrame({
         "Göstərici": ["Torpaq pH", "Məhsuldarlıq (ton/ha)", "Rütubət (%)", "Azot (mq/kq)"],
         "Keçən İl": [r_data["prev_ph"], r_data["prev_yield"], max(15, moist_val - 4), max(20, n_val - 5)],
         "Bu İl": [ph_val, r_data["curr_yield"], moist_val, n_val]
     })
-    st.dataframe(muqayise_cedveli, use_container_width=True, hide_index=True)
 
-    qrafik_muq = go.Figure()
-    qrafik_muq.add_trace(go.Bar(x=muqayise_cedveli["Göstərici"], y=muqayise_cedveli["Keçən İl"], name="Keçən İl", marker_color="#0077b6"))
-    qrafik_muq.add_trace(go.Bar(x=muqayise_cedveli["Göstərici"], y=muqayise_cedveli["Bu İl"], name="Bu İl", marker_color="#39ff14"))
-    qrafik_muq.update_layout(
-        barmode="group", paper_bgcolor="#0c1610", plot_bgcolor="#070f0a",
-        font=dict(color="#f2fbf4"), height=280
-    )
-    st.plotly_chart(qrafik_muq, use_container_width=True)
+    m_sol, m_sag = st.columns(2)
+    with m_sol:
+        st.dataframe(muqayise_cedveli, use_container_width=True, hide_index=True)
+    with m_sag:
+        qrafik_muq = go.Figure()
+        qrafik_muq.add_trace(go.Bar(x=muqayise_cedveli["Göstərici"], y=muqayise_cedveli["Keçən İl"], name="Keçən İl", marker_color="#0f5c7a"))
+        qrafik_muq.add_trace(go.Bar(x=muqayise_cedveli["Göstərici"], y=muqayise_cedveli["Bu İl"], name="Bu İl", marker_color="#4cff4c"))
+        qrafik_muq.update_layout(
+            barmode="group", paper_bgcolor="#0d1912", plot_bgcolor="#08120c",
+            font=dict(color="#eef8f1"), height=260
+        )
+        st.plotly_chart(qrafik_muq, use_container_width=True)
 
-if hamisi or bolme == "Nino AI Köməkçi":
+if hamisi or bolme == "Nino Köməkçi":
     st.markdown("---")
-    st.subheader("Nino AI — Fermer Köməkçisi")
+    st.markdown("## Nino — Analitik Sual-Cavab Köməkçisi")
 
     hazir_suallar = [
-        ("Hara nə daxil edilməlidir?", f"Sol paneldən rayon ({secilen_rayon}) və ya manual pH/Azot/Rütubət seçin, sonra bitki ({secilen_bitki}) və hektar ({sahe_ha} ha) daxil edin."),
-        ("Seçdiyim bitki uyğundurmu?", f"{secilen_rayon} torpağında pH {ph_val}-dir. {secilen_bitki} üçün ideal aralıq [{ph_min}–{ph_max}]-dir. " + ("Uyğundur." if uygundur else "Əkindən əvvəl pH tənzimlənməsi lazımdır.")),
-        ("Qazancı necə artıra bilərəm?", f"Sİ etibarlılığı {b_data['conf']}%. Əsas addım: {b_data['steps'][0]}"),
-        ("Keçən illə nə fərq var?", f"Məhsuldarlıq keçən il {r_data['prev_yield']} ton/ha idi, bu il {r_data['curr_yield']} ton/ha-dır (pH fərqi: {ph_val - r_data['prev_ph']:+.1f})."),
-        ("Suvarma rejimi necə olmalıdır?", f"Hazırkı rütubət {moist_val}%-dir. " + ("Rütubət normaldır, damcı suvarma ilə balansı saxlayın." if moist_val >= 28 else "Rütubət aşağıdır, suvarma tezliyini artırın.")),
-        ("Gübrə verilişi nə vaxt edilməlidir?", f"Azot səviyyəsi {n_val} mq/kq-dır. Əsas yemləməni aktiv böyümə və çiçəkləmə/qönçələmə mərhələsində lokal dozada verin."),
-        ("Xəritədə hansı nöqtə göstərilir?", f"{secilen_rayon} üzrə Lat: {r_data['lat']}, Lon: {r_data['lon']} koordinatları və {r_data['zone']} əhatə olunur."),
-        ("Təxmini xalis qazanc nə qədərdir?", f"{sahe_ha} hektar {secilen_bitki} üçün təxmini xərc {umumi_xerc:,} AZN, gəlir {umumi_gelir:,} AZN, xalis qazanc {xalis_qazanc:,} AZN-dir.")
+        ("Hara nə daxil edilməlidir?", f"Sol paneldən rayon ({secilen_rayon}) və ya manual pH, Azot, NDVI və Rütubət seçin, sonra bitki ({secilen_bitki}) və sahəni ({sahe_ha} ha) qeyd edin."),
+        ("Seçilmiş bitki pH-a uyğundurmu?", f"{secilen_rayon} üzrə pH {ph_val:.1f}-dir. {secilen_bitki} üçün istinad aralığı [{ph_min}–{ph_max}]-dir. " + ("Uyğundur." if uygundur else "pH aralığı ilə uyğunlaşdırma tələb olunur.")),
+        ("NDVI nəyi göstərir?", f"Cari NDVI {ndvi_val:.2f}-dir. {ndvi_genis_izah(ndvi_val)[1]}"),
+        ("pH dəyişikliyi nəyə təsir edir?", f"Cari pH {ph_val:.1f}-dir. {ph_genis_izah(ph_val)[1]}"),
+        ("Suvarma rejimi necə olmalıdır?", f"Hazırkı rütubət {moist_val}%-dir. " + ("Nəmlik normal səviyyədədir, rejim qoruna bilər." if moist_val >= 28 else "Nəmlik aşağıdır, suvarma intervalı sıxlaşdırılmalıdır.")),
+        ("Gübrələmə necə planlanır?", f"Azot səviyyəsi {n_val} mq/kq-dır. {b_data['steps'][1]}"),
+        ("Xəritədə hansı sahə görünür?", f"{secilen_rayon} üçün {r_data['lat']} N, {r_data['lon']} E nöqtəsi və {r_data['zone']} göstərilir."),
+        ("Təxmini xalis qazanc nə qədərdir?", f"{sahe_ha} ha {secilen_bitki} üçün təxmini xərc {umumi_xerc:,} AZN, gəlir {umumi_gelir:,} AZN, xalis qazanc {xalis_qazanc:,} AZN-dir.")
     ]
 
     for idx in range(0, len(hazir_suallar), 2):
         sol_sut, sag_sut = st.columns(2)
         for sutun, (sual_metni, cavab_metni) in zip([sol_sut, sag_sut], hazir_suallar[idx:idx + 2]):
             if sutun.button(sual_metni, key=f"nino_q_{sual_metni}"):
-                st.session_state.nino_tarixce.append(("Fermer", sual_metni))
+                st.session_state.nino_tarixce.append(("İstifadəçi", sual_metni))
                 st.session_state.nino_tarixce.append(("Nino", cavab_metni))
 
     with st.form("nino_form", clear_on_submit=True):
-        istifadeci_suali = st.text_input("Öz şəxsi sualını yaz:", placeholder="Məs: 5 hektara turp əksəm nə qədər qazanaram?")
-        gonderildi = st.form_submit_button("Nino-ya Göndər")
+        istifadeci_suali = st.text_input("Sualınızı yazın:", placeholder="Məsələn: 3 hektar fındıq sahəsi üçün pH və gəlir hesabı necədir?")
+        gonderildi = st.form_submit_button("Göndər")
         if gonderildi and istifadeci_suali.strip():
             sual_temiz = istifadeci_suali.strip()
             sual_kicik = sual_temiz.lower()
@@ -624,52 +801,45 @@ if hamisi or bolme == "Nino AI Köməkçi":
             h_gelir = round(h_info["rev_ha"] * hedef_ha)
             h_qazanc = h_gelir - h_xerc
 
-            if any(k in sual_kicik for k in ["qazanc", "xərc", "gəlir", "pul", "nə qədər", "neçə"]):
-                uygun_qeyd = "uyğundur" if h_uygun else f"ideal pH [{h_min}–{h_max}] olduğu üçün əvvəl torpaq pH ({ph_val}) tənzimlənməlidir"
+            if "ndvi" in sual_kicik:
+                cavab = f"Cari NDVI {ndvi_val:.2f}-dir ({ndvi_genis_izah(ndvi_val)[0]}). {ndvi_genis_izah(ndvi_val)[1]}"
+            elif "ph" in sual_kicik:
+                cavab = f"Cari pH {ph_val:.1f}-dir ({ph_genis_izah(ph_val)[0]}). {ph_genis_izah(ph_val)[1]}"
+            elif any(k in sual_kicik for k in ["qazanc", "xərc", "gəlir", "pul", "nə qədər", "neçə"]):
+                uygun_qeyd = "uyğundur" if h_uygun else f"istinad aralığı [{h_min}–{h_max}] olduğu üçün pH ({ph_val:.1f}) nəzərə alınmalıdır"
                 cavab = (
-                    f"{secilen_rayon} ({ph_val} pH) üçün {hedef_ha} ha **{hedef_bitki}** hesabı: "
-                    f"xərc ~{h_xerc:,} AZN, gəlir ~{h_gelir:,} AZN, xalis qazanc ~{h_qazanc:,} AZN "
-                    f"(Sİ etibarlılığı: {h_info['conf']}%). Torpaq uyğunluğu: {uygun_qeyd}."
+                    f"{secilen_rayon} (pH {ph_val:.1f}) üçün {hedef_ha} ha {hedef_bitki} üzrə təxmini xərc {h_xerc:,} AZN, "
+                    f"gəlir {h_gelir:,} AZN, xalis qazanc {h_qazanc:,} AZN-dir. Torpaq pH uyğunluğu: {uygun_qeyd}."
                 )
             elif any(k in sual_kicik for k in ["suvar", "rütubət", "su"]):
                 cavab = (
-                    f"{secilen_rayon} üzrə hazırkı rütubət {moist_val}%-dir. "
-                    + ("Rütubət normaldır; damcı suvarma ilə sabit saxlamaq məsləhətdir. " if moist_val >= 28 else "Rütubət aşağıdır; suvarma tezliyini artırmaq lazımdır. ")
-                    + f"{hedef_bitki} üçün tövsiyə: {h_info['steps'][0]}"
+                    f"{secilen_rayon} üzrə nəmlik {moist_val}%-dir. "
+                    + ("Rütubət normal aralıqdadır. " if moist_val >= 28 else "Nəmlik aşağıdır, suvarma rejimi dəqiqləşdirilməlidir. ")
+                    + h_info["steps"][0]
                 )
             elif any(k in sual_kicik for k in ["gübrə", "azot", "yemləmə"]):
-                cavab = (
-                    f"{secilen_rayon} üzrə Azot səviyyəsi {n_val} mq/kq-dır. "
-                    f"{hedef_bitki} üçün əsas aqrokimyəvi addım: {h_info['steps'][1]}"
-                )
-            elif any(k in sual_kicik for k in ["xəritə", "koordinat", "harada", "zona"]):
-                cavab = f"{secilen_rayon} koordinatları: Lat {r_data['lat']}, Lon {r_data['lon']} — {r_data['zone']}."
-            elif any(k in sual_kicik for k in ["uyğun", "olar", "əkmək", "ph"]):
-                cavab = (
-                    f"{secilen_rayon} torpağında pH {ph_val}-dir. **{hedef_bitki}** üçün optimal pH [{h_min}–{h_max}]-dir. "
-                    + (f"Hazırkı şərait {hedef_bitki} üçün uyğundur." if h_uygun else f"Hazırkı pH ({ph_val}) optimal aralıqdan kənardadır, əvvəl torpağı tənzimləmək lazımdır.")
-                )
+                cavab = f"{secilen_rayon} üzrə azot göstəricisi {n_val} mq/kq-dır. {h_info['steps'][1]}"
             else:
                 cavab = (
-                    f"{secilen_rayon} (pH {ph_val}, Azot {n_val} mq/kq, Rütubət {moist_val}%, NDVI {ndvi_val}) və "
-                    f"{hedef_ha} ha **{hedef_bitki}** (xalis qazanc ~{h_qazanc:,} AZN) əsasında cavab: {h_info['steps'][0]}"
+                    f"{secilen_rayon} (pH {ph_val:.1f}, Azot {n_val} mq/kq, Rütubət {moist_val}%, NDVI {ndvi_val:.2f}) və "
+                    f"{hedef_ha} ha {hedef_bitki} (təxmini xalis qazanc {h_qazanc:,} AZN) üzrə qeyd: {h_info['steps'][0]}"
                 )
 
-            st.session_state.nino_tarixce.append(("Fermer", sual_temiz))
+            st.session_state.nino_tarixce.append(("İstifadəçi", sual_temiz))
             st.session_state.nino_tarixce.append(("Nino", cavab))
 
     mesaj_html = ""
     for gonderen, metn in st.session_state.nino_tarixce[-8:]:
-        reng = "#00d4ff" if gonderen == "Fermer" else "#39ff14"
+        reng = "#67e8f9" if gonderen == "İstifadəçi" else "#4cff4c"
         mesaj_html += f"<p style='margin:6px 0;'><b style='color:{reng};'>{gonderen}:</b> {metn}</p>"
 
     st.markdown(f'<div class="nino-chat">{mesaj_html}</div>', unsafe_allow_html=True)
 
-st.markdown("""
-<div class="alt-panel">
-    Hazırladı: Çiçək Məmmədzadə &nbsp;|&nbsp; C.h.e.MartixAZE © 2026
-</div>
-""", unsafe_allow_html=True)
-
 st.markdown("---")
 cihaz_paneli()
+
+st.markdown("""
+<div class="alt-panel">
+    Hazırladı: Çiçək Məmmədzadə &nbsp;|&nbsp; C.h.e.MartixAZE &copy; 2026
+</div>
+""", unsafe_allow_html=True)
