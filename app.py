@@ -178,6 +178,46 @@ h4 {
 </style>
 """, unsafe_allow_html=True)
 
+def normal_qrafik_duzelt(fiqur, basliq, y_adi, y_araliq=None):
+    fiqur.update_layout(
+        title=dict(
+            text=basliq,
+            font=dict(size=14, color="#dce7e0", family="Space Grotesk, sans-serif"),
+            x=0.02
+        ),
+        paper_bgcolor="#0e1712",
+        plot_bgcolor="#131e18",
+        font=dict(color="#d6e2da", family="Space Grotesk, sans-serif", size=12),
+        height=275,
+        margin=dict(l=48, r=20, t=42, b=38),
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="right",
+            x=1,
+            bgcolor="rgba(0,0,0,0)",
+            font=dict(size=11, color="#c8d6cd")
+        )
+    )
+    fiqur.update_xaxes(
+        showgrid=False,
+        linecolor="#46574e",
+        tickcolor="#687a70",
+        linewidth=1
+    )
+    fiqur.update_yaxes(
+        title_text=y_adi,
+        showgrid=True,
+        gridcolor="rgba(214, 226, 218, 0.10)",
+        gridwidth=1,
+        linecolor="#46574e",
+        tickcolor="#687a70",
+        linewidth=1,
+        range=y_araliq
+    )
+    return fiqur
+
 RAYONLAR = {
     "Oğuz": {"lat": 41.0714, "lon": 47.4653, "zone": "Şimal-Qərb dağətəyi fındıq və bağçılıq monitorinq zonası (Oğuz sahə nümunəsi)", "ph": 6.4, "n": 48, "ndvi": 0.74, "moisture": 35, "prev_ph": 6.2, "prev_yield": 2.0, "curr_yield": 2.3},
     "Bakı": {"lat": 40.4093, "lon": 49.8671, "zone": "Abşeron-Bakı aqro-ekoloji və şəhərətrafı təsərrüfat zonası", "ph": 7.6, "n": 34, "ndvi": 0.50, "moisture": 20, "prev_ph": 7.7, "prev_yield": 2.7, "curr_yield": 3.0},
@@ -249,7 +289,7 @@ RAYONLAR = {
 BITKILER = {
     "Fındıq": {
         "opt_ph": (6.2, 7.2), "cost_ha": 1850, "rev_ha": 4300, "conf": 90.2,
-        "history": [1.8, 1.9, 2.0, 1.9, 2.1, 2.2, 2.0, 2.3, 2.4, 2.5],
+        "history": [1.8, 1.9, 1.85, 2.0, 1.95, 2.1, 2.05, 2.2, 2.15, 2.3],
         "advice": "Oğuz rayonu nümunəsində seçilmiş fındıq sahələri üçün zəif turşulu-neytral pH və yay nəmlik balansı əlverişli səviyyədə qiymətləndirildi.",
         "steps": [
             "1. İyun-avqust aylarında damcı suvarma ilə kök zonasında rütubəti 26-34% aralığında saxladıqca məhsul itkisi azalır.",
@@ -259,7 +299,7 @@ BITKILER = {
     },
     "Pomidor": {
         "opt_ph": (6.0, 6.8), "cost_ha": 2400, "rev_ha": 5200, "conf": 91.4,
-        "history": [28, 30, 29, 32, 34, 33, 36, 38, 37, 41],
+        "history": [28, 30, 29, 32, 31, 34, 33, 36, 35, 38],
         "advice": "Torpaq pH və rütubət tarazlığı qorunduqda Pomidor sahələrində sabit məhsuldarlıq alındı.",
         "steps": [
             "1. Damcı suvarma ilə rütubəti 35-40% aralığında saxlamaq məhsuldarlığı artırır.",
@@ -269,7 +309,7 @@ BITKILER = {
     },
     "Pambıq": {
         "opt_ph": (6.5, 7.8), "cost_ha": 1650, "rev_ha": 3450, "conf": 87.8,
-        "history": [2.4, 2.5, 2.7, 2.6, 2.9, 3.1, 3.0, 3.3, 3.4, 3.6],
+        "history": [2.4, 2.6, 2.5, 2.7, 2.65, 2.9, 2.85, 3.1, 3.05, 3.3],
         "advice": "İsti və balanslı sahələrdə Pambıq əkini üçün göstəricilər uyğun aralıqda müşahidə edildi.",
         "steps": [
             "1. Səpinqabağı duzluluq və rütubət səviyyəsi nəzarətdə saxlanılır.",
@@ -279,7 +319,7 @@ BITKILER = {
     },
     "Turp": {
         "opt_ph": (5.8, 6.8), "cost_ha": 950, "rev_ha": 2350, "conf": 93.2,
-        "history": [16, 17, 16.5, 18, 19, 18.5, 20, 21, 21.5, 23],
+        "history": [16, 17.5, 17, 18.5, 18, 19.5, 19, 21, 20.5, 22],
         "advice": "Qısa vegetasiya müddəti və yumşaq torpaq strukturu Turp üçün əlverişli nəticə verdi.",
         "steps": [
             "1. Dərin işlənmiş və daşsız torpaq qatı hazırlanır.",
@@ -289,7 +329,7 @@ BITKILER = {
     },
     "Buğda": {
         "opt_ph": (6.0, 7.5), "cost_ha": 780, "rev_ha": 1680, "conf": 89.5,
-        "history": [3.1, 3.2, 3.0, 3.4, 3.5, 3.3, 3.7, 3.8, 3.9, 4.2],
+        "history": [3.1, 3.3, 3.15, 3.4, 3.35, 3.6, 3.5, 3.8, 3.75, 4.0],
         "advice": "Geniş sahələrdə sabit və proqnozlaşdırıla bilən nəticə üçün Buğda göstəriciləri əlverişli oldu.",
         "steps": [
             "1. Kollanma dövründə torpaq nəmliyinə uyğun azot tətbiq edilir.",
@@ -299,7 +339,7 @@ BITKILER = {
     },
     "Kartof": {
         "opt_ph": (5.5, 6.5), "cost_ha": 2700, "rev_ha": 5800, "conf": 90.1,
-        "history": [19, 20, 21, 20.5, 22, 23, 24, 23.5, 25, 27],
+        "history": [19, 20.5, 20, 22, 21.5, 23.5, 23, 25, 24.5, 26],
         "advice": "Zəif turşulu və hava keçiriciliyi yüksək torpaqlarda Kartof inkişafı sabit qaldı.",
         "steps": [
             "1. Sağlam toxumluq material seçilir və torpaq rütubəti balanslaşdırılır.",
@@ -309,7 +349,7 @@ BITKILER = {
     },
     "Qarğıdalı": {
         "opt_ph": (5.8, 7.0), "cost_ha": 1350, "rev_ha": 3100, "conf": 88.6,
-        "history": [5.8, 6.0, 6.2, 6.1, 6.5, 6.8, 6.7, 7.1, 7.3, 7.6],
+        "history": [5.8, 6.1, 6.0, 6.4, 6.3, 6.7, 6.6, 7.0, 6.95, 7.3],
         "advice": "Suvarma imkanı olan sahələrdə Qarğıdalı üçün torpaq və istilik balansı uyğun qiymətləndirildi.",
         "steps": [
             "1. Erkən mərhələdə cərgəarası becərmə ilə torpaq havalanması saxlanılır.",
@@ -342,7 +382,7 @@ def ph_genis_izah(ph_deyer):
 
 def ndvi_genis_izah(ndvi_deyer):
     if ndvi_deyer < 0.35:
-        status = "SeYrək və ya zəif bitki örtüyü"
+        status = "Seyrək və ya zəif bitki örtüyü"
         detal = (
             "Qırmızı və yaxın infraqırmızı (NIR) spektral kanalların fərqi aşağıdır. Sahədə açıq torpaq payı çox ola bilər, "
             "vegetasiya hələ yeni başlayıb və ya bitkilərdə nəzərəçarpan stres və seyrəklik mövcuddur."
@@ -576,43 +616,44 @@ if hamisi or bolme == "pH & NDVI Geniş Analiz":
 
     q_sol, q_sag = st.columns(2)
     with q_sol:
-        ph_list = [round(ph_val - 0.3, 1), round(ph_val - 0.2, 1), round(ph_val - 0.1, 1), round(r_data["prev_ph"], 1), round(ph_val, 1)]
+        ph_list = [
+            round(ph_val - 0.2, 1),
+            round(ph_val - 0.1, 1),
+            round(ph_val - 0.2, 1),
+            round(r_data["prev_ph"], 1),
+            round(ph_val, 1)
+        ]
         ph_iller = ["2022", "2023", "2024", "2025", "2026"]
         qrafik_ph = go.Figure()
         qrafik_ph.add_trace(go.Scatter(
-            x=ph_iller, y=ph_list, mode="lines+markers",
-            line=dict(color="#38bdf8", width=3),
-            marker=dict(size=9, color="#4cff4c"),
-            name="Torpaq pH"
+            x=ph_iller,
+            y=ph_list,
+            mode="lines+markers",
+            line=dict(color="#4a89aa", width=2),
+            marker=dict(size=6, color="#4a89aa"),
+            name="pH"
         ))
-        qrafik_ph.update_layout(
-            title=dict(text="Torpaq pH Dinamikası (2022–2026)", font=dict(size=15, color="#eef8f1")),
-            paper_bgcolor="#0d1912", plot_bgcolor="#08120c",
-            font=dict(color="#eef8f1"), height=270, yaxis_title="pH"
-        )
+        normal_qrafik_duzelt(qrafik_ph, "Torpaq pH (2022–2026)", "pH")
         st.plotly_chart(qrafik_ph, use_container_width=True)
 
     with q_sag:
         ndvi_seriya = [
-            round(max(0.15, ndvi_val - 0.08), 2),
+            round(max(0.15, ndvi_val - 0.06), 2),
+            round(max(0.15, ndvi_val - 0.04), 2),
             round(max(0.15, ndvi_val - 0.05), 2),
-            round(max(0.15, ndvi_val - 0.03), 2),
             round(max(0.15, ndvi_val - 0.02), 2),
             round(ndvi_val, 2)
         ]
         qrafik_ndvi = go.Figure()
         qrafik_ndvi.add_trace(go.Scatter(
             x=["2022", "2023", "2024", "2025", "2026"],
-            y=ndvi_seriya, mode="lines+markers",
-            line=dict(color="#4cff4c", width=3),
-            marker=dict(size=9, color="#38bdf8"),
+            y=ndvi_seriya,
+            mode="lines+markers",
+            line=dict(color="#528c6b", width=2),
+            marker=dict(size=6, color="#528c6b"),
             name="NDVI"
         ))
-        qrafik_ndvi.update_layout(
-            title=dict(text="NDVI İndeksinin İllik Gedişatı (2022–2026)", font=dict(size=15, color="#eef8f1")),
-            paper_bgcolor="#0d1912", plot_bgcolor="#08120c",
-            font=dict(color="#eef8f1"), height=270, yaxis_title="NDVI", yaxis=dict(range=[0, 1.0])
-        )
+        normal_qrafik_duzelt(qrafik_ndvi, "NDVI indeksi (2022–2026)", "NDVI", [0.0, 1.0])
         st.plotly_chart(qrafik_ndvi, use_container_width=True)
 
 if hamisi or bolme == "NASA Peyk Xəritəsi":
@@ -661,26 +702,18 @@ if hamisi or bolme == "NASA Peyk Xəritəsi":
 if hamisi or bolme == "10 İllik Torpaq Məhsuldarlığı":
     st.markdown("---")
     st.markdown("## Son 10 İlin Torpaq Məhsuldarlıq İndeksi (2017–2026)")
-    torpaq_idx = [72, 74, 71, 76, 79, 77, 82, 85, 84, round(min(98.0, ndvi_val * 115), 1)]
-    ust_hedd = [round(x + 4.5, 1) for x in torpaq_idx]
-    alt_hedd = [round(x - 4.5, 1) for x in torpaq_idx]
+    torpaq_idx = [72, 74, 71, 75, 74, 77, 79, 81, 80, round(min(98.0, ndvi_val * 112), 1)]
 
     qrafik_10 = go.Figure()
     qrafik_10.add_trace(go.Scatter(
-        x=iller + iller[::-1],
-        y=ust_hedd + alt_hedd[::-1],
-        fill="toself", fillcolor="rgba(76, 255, 76, 0.14)",
-        line=dict(color="rgba(0,0,0,0)"), name="Dəyişmə aralığı"
+        x=iller,
+        y=torpaq_idx,
+        mode="lines+markers",
+        line=dict(color="#4a89aa", width=2),
+        marker=dict(size=6, color="#4a89aa"),
+        name="Məhsuldarlıq indeksi"
     ))
-    qrafik_10.add_trace(go.Scatter(
-        x=iller, y=torpaq_idx, mode="lines+markers",
-        line=dict(color="#4cff4c", width=3), marker=dict(size=8, color="#38bdf8"),
-        name="Torpaq məhsuldarlıq indeksi"
-    ))
-    qrafik_10.update_layout(
-        paper_bgcolor="#0d1912", plot_bgcolor="#08120c",
-        font=dict(color="#eef8f1"), height=290, yaxis_title="İndeks"
-    )
+    normal_qrafik_duzelt(qrafik_10, "Torpaq məhsuldarlıq indeksi (2017–2026)", "İndeks")
     st.plotly_chart(qrafik_10, use_container_width=True)
 
 b_sec_col, s_sec_col = st.columns(2)
@@ -702,14 +735,14 @@ if hamisi or bolme == "Bitki Seçimi & 10 İl":
 
     qrafik_bitki = go.Figure()
     qrafik_bitki.add_trace(go.Bar(
-        x=iller, y=b_data["history"],
-        marker_color="#4cff4c", marker_line_color="#38bdf8", marker_line_width=1.2,
+        x=iller,
+        y=b_data["history"],
+        marker_color="#528c6b",
+        marker_line_width=0,
+        width=0.55,
         name=secilen_bitki
     ))
-    qrafik_bitki.update_layout(
-        paper_bgcolor="#0d1912", plot_bgcolor="#08120c",
-        font=dict(color="#eef8f1"), height=280, yaxis_title="ton/ha"
-    )
+    normal_qrafik_duzelt(qrafik_bitki, f"{secilen_bitki} üzrə illik göstəricilər (2017–2026)", "ton/ha")
     st.plotly_chart(qrafik_bitki, use_container_width=True)
 
     if uygundur:
@@ -746,12 +779,22 @@ if hamisi or bolme == "Keçən İllə Müqayisə":
         st.dataframe(muqayise_cedveli, use_container_width=True, hide_index=True)
     with m_sag:
         qrafik_muq = go.Figure()
-        qrafik_muq.add_trace(go.Bar(x=muqayise_cedveli["Göstərici"], y=muqayise_cedveli["Keçən İl"], name="Keçən İl", marker_color="#0f5c7a"))
-        qrafik_muq.add_trace(go.Bar(x=muqayise_cedveli["Göstərici"], y=muqayise_cedveli["Bu İl"], name="Bu İl", marker_color="#4cff4c"))
-        qrafik_muq.update_layout(
-            barmode="group", paper_bgcolor="#0d1912", plot_bgcolor="#08120c",
-            font=dict(color="#eef8f1"), height=260
-        )
+        qrafik_muq.add_trace(go.Bar(
+            x=muqayise_cedveli["Göstərici"],
+            y=muqayise_cedveli["Keçən İl"],
+            name="Keçən il",
+            marker_color="#4a89aa",
+            width=0.35
+        ))
+        qrafik_muq.add_trace(go.Bar(
+            x=muqayise_cedveli["Göstərici"],
+            y=muqayise_cedveli["Bu İl"],
+            name="Bu il",
+            marker_color="#528c6b",
+            width=0.35
+        ))
+        qrafik_muq.update_layout(barmode="group")
+        normal_qrafik_duzelt(qrafik_muq, "Göstəricilərin müqayisəsi", "Dəyər")
         st.plotly_chart(qrafik_muq, use_container_width=True)
 
 if hamisi or bolme == "Nino Köməkçi":
