@@ -190,7 +190,21 @@ RAYONLAR = {
 }
 
 BITKILER = {
-    "Pomidor": {
+        "Fındıq": {
+        "opt_ph": (6.2, 7.2),
+        "cost_ha": 1800,
+        "rev_ha": 4300,
+        "conf": 89.5,
+        "history": [1.8, 1.9, 2.0, 1.9, 2.1, 2.2, 2.0, 2.3, 2.4, 2.5],
+
+        "advice": "Oğuz rayonu nümunəsində Fındıq bağları üçün torpaq pH və yay nəmlik balansı əlverişlidir.",
+        "steps": [
+            "1. İyun–Avqust aylarında damcı suvarma ilə torpaq nəmliyini 24–30% aralığında saxlayın.",
+            "2. Erkən yaz vegetasiyası dövründə balanslı karbamid (azot) gübrələməsi tətbiq edin.",
+            "3. Sentinel-2 NDVI xəritəsində zəifləmə görünən zonalarda yerüstü nəmlik və pH yoxlaması aparın."
+        ]
+    },
+"Pomidor": {
         "opt_ph": (6.0, 6.8), "cost_ha": 2400, "rev_ha": 5200, "conf": 91.4,
     "history": [28, 30, 29, 32, 34, 33, 36, 38, 37, 41],
 
