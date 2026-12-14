@@ -519,6 +519,7 @@ with st.sidebar:
 
     st.markdown("### Bölmələr")
     bolmeler = [
+        bolmeler = [
         "Bütün Bölmələr",
         "Bələdçi Bölməsi",
         "pH & NDVI Geniş Analiz",
@@ -528,8 +529,10 @@ with st.sidebar:
         "Gəlir, Xərc & Qazanc",
         "Keçən İllə Müqayisə",
         "Nino Köməkçi",
-        "Cihaz + Analiz"
+        "Cihaz + Analiz",
+        "14 Günlük Proqnoz"
     ]
+
 
     for ad in bolmeler:
         if not axtaris or axtaris.lower() in ad.lower():
@@ -881,6 +884,9 @@ if hamisi or bolme == "Nino Köməkçi":
 st.markdown("---")
 cihaz_paneli()
 def proqnoz_14_gun_bloku(rayon_adi, r_melumat, ndvi_cari, nemlik_cari):
+    aktiv = st.session_state.get("aktiv_bolme", "Bütün Bölmələr")
+    if aktiv not in ("Bütün Bölmələr", "14 Günlük Proqnoz"):
+        return
     st.markdown("---")
     st.markdown(f"## {rayon_adi} — 14 Günlük Proqnozlaşdırma və Müqayisəli Təhlil")
 
